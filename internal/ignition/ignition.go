@@ -426,6 +426,9 @@ func (c *Client) Link(ctx context.Context, cd CDLC, platform string) (string, er
 	noFollow := *c.http
 	noFollow.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	req.Header.Set("User-Agent", userAgent)
+	req.Header.Set("Sec-Fetch-Site", "same-origin")
+	req.Header.Set("Sec-Fetch-Mode", "navigate")
+	req.Header.Set("Sec-Fetch-Dest", "document")
 	resp, err := noFollow.Do(req)
 	if err != nil {
 		return "", err
@@ -462,6 +465,9 @@ func (c *Client) downloadURL(ctx context.Context, toggle string) (string, error)
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("X-Requested-With", "XMLHttpRequest")
 	req.Header.Set("X-CSRF-TOKEN", csrf)
+	req.Header.Set("Sec-Fetch-Site", "same-origin")
+	req.Header.Set("Sec-Fetch-Mode", "cors")
+	req.Header.Set("Sec-Fetch-Dest", "empty")
 	resp, err := c.do(req)
 	if err != nil {
 		return "", err
